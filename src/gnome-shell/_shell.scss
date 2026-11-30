@@ -918,9 +918,12 @@ StEntry StLabel.hint-text {
   border-radius: 34px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.30);
   padding: 28px 32px;
+  // GNOME 51 gives the prompt a fixed 550px height, which left the bottom of
+  // the card empty. The message label already reserves room for one line.
+  height: auto;
 }
 
-// AuthPrompt has a second .login-dialog-prompt-layout inside (the password one)
+// GNOME 50: AuthPrompt has a second .login-dialog-prompt-layout inside (the password one)
 .unlock-dialog .login-dialog-prompt-layout .login-dialog-prompt-layout {
   background-color: transparent;
   border-width: 0;

@@ -14,6 +14,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   Pill, Blur my Shell), and the two Blur my Shell settings that keep the floating islands and
   the glass of the dock.
 
+### Fixed
+
+- GNOME 51: the lock screen extension was refused as out of date, so the lock screen fell back
+  to the default theme. It now declares GNOME 51, and `install.sh` also declares the running
+  Shell when it is newer than the versions listed.
+- GNOME 51: the password card on the lock screen was stretched to a fixed 550px, leaving its
+  bottom half empty. It fits its content again.
+
 ## 1.1.0 - 2026-10-26
 
 ### Added

@@ -58,7 +58,8 @@ hover. Frosted glass by day, smoked glass by night.
 
 ## Requirements
 
-- GNOME Shell 50 or newer (tested on 50.6 / libadwaita 1.9 / GTK 4.22, Fedora 44)
+- GNOME Shell 50 or newer (tested on 50.6 / libadwaita 1.9 / GTK 4.22, Fedora 44, and on
+  GNOME Shell 51.1, Fedora 45)
 - The **User Themes** extension, for the Shell theme (`sudo dnf install gnome-shell-extension-user-theme`)
 - `sassc`, to build from source (optional, since `themes/` ships prebuilt)
 - `python3-cairo`, `python3-gobject` and librsvg, to render the cursors at install time (Fedora

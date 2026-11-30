@@ -88,6 +88,15 @@ step "Installing the lock screen extension"
 mkdir -p "$EXT_DIR"
 rm -rf "${EXT_DIR:?}/$LOCK_UUID"
 cp -r "$SRC/extras/$LOCK_UUID" "$EXT_DIR/$LOCK_UUID"
+# "shell-version" takes exact versions, not ranges, and the Shell refuses extensions that
+# don't list its own. The extension only uses APIs that have been stable since GNOME 45,
+# so declare the running Shell as well when it is newer than the versions listed.
+shell_major=$(gnome-shell --version 2>/dev/null | grep -oE '[0-9]+' | head -n1 || true)
+lock_meta="$EXT_DIR/$LOCK_UUID/metadata.json"
+if [[ -n $shell_major ]] && (( shell_major >= 50 )) && ! grep -q "\"$shell_major\"" "$lock_meta"; then
+  sed -i "s/\(\"shell-version\": \[[^]]*\)\]/\1, \"$shell_major\"]/" "$lock_meta"
+  warn "GNOME $shell_major is newer than the versions this release was tested on; the lock screen extension was marked compatible with it."
+fi
 
 if (( GTK4 )); then
   step "Installing the libadwaita override to $GTK4_CSS"
